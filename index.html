@@ -1,388 +1,246 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI/ML Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #00ff95;
-            --bg-color: #0a0a0a;
-            --text-color: #ffffff;
-            --section-bg: #111111;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            width: 100%;
-            top: 0;
-            background-color: rgba(10, 10, 10, 0.95);
-            padding: 20px 0;
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-        }
-
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            color: var(--text-color);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-color);
-        }
-
-        /* Sections */
-        section {
-            padding: 100px 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-        }
-
-        /* Home */
-        #home {
-            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9)),
-                        url('/api/placeholder/1920/1080') center/cover;
-            text-align: center;
-        }
-
-        .hero-content h1 {
-            font-size: 4rem;
-            margin-bottom: 20px;
-            background: linear-gradient(45deg, #00ff95, #00ffcc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-content p {
-            font-size: 1.5rem;
-            margin-bottom: 30px;
-        }
-
-        /* About */
-        .about-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .about-card {
-            background: var(--section-bg);
-            padding: 30px;
-            border-radius: 10px;
-            transition: transform 0.3s;
-        }
-
-        .about-card:hover {
-            transform: translateY(-5px);
-        }
-
-        /* Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-        }
-
-        .project-card {
-            background: var(--section-bg);
-            border-radius: 10px;
-            overflow: hidden;
-            transition: transform 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .project-image {
-            width: 100%;
-            height: 200px;
-            background-color: #222;
-        }
-
-        .project-content {
-            padding: 20px;
-        }
-
-        /* Blog */
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .blog-card {
-            background: var(--section-bg);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        /* Contact */
-        .contact-form {
-            background: var(--section-bg);
-            padding: 40px;
-            border-radius: 10px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 20px;
-            background: #1a1a1a;
-            border: 1px solid #333;
-            color: var(--text-color);
-            border-radius: 5px;
-        }
-
-        button {
-            background: var(--primary-color);
-            color: var(--bg-color);
-            padding: 12px 30px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: transform 0.3s;
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--section-bg);
-            padding: 40px 0;
-            text-align: center;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .social-links a {
-            color: var(--text-color);
-            font-size: 1.5rem;
-            transition: color 0.3s;
-        }
-
-        .social-links a:hover {
-            color: var(--primary-color);
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .fade-in {
-            animation: fadeIn 1s ease-out;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jaiguru L, Edge AI and Embedded Software Engineer. Projects in on-device ML, robotics, and embedded Linux.">
+  <meta name="theme-color" content="#0b0f0e">
+  <title>Jaiguru L | Edge AI &amp; Embedded Software</title>
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="story.css">
+  <script src="portfolio.js" defer></script>
+  <script src="story.js" defer></script>
 </head>
-<body>
-    <nav>
-        <div class="container nav-content">
-            <h2>JAI_DEV</h2>
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#projects">Projects</a>
-                <!-- <a href="#blog">Blog</a> -->
-                <a href="#contact">Contact</a>
-            </div>
-        </div>
-    </nav>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">Jaiguru L</a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <span class="header-location mono">Bengaluru, IN</span>
+    </div>
+  </header>
 
-    <section id="home">
-        <div class="container hero-content fade-in">
-            <h1>Jaiguru L</h1>
-            <p>Innovating with AI, Machine Learning, and UI/UX Design</p>
-            <div class="quick-links">
-                <button onclick="location.href='#projects'">View Projects</button>
-                <button onclick="location.href='#about'">About Me</button>
-            </div>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="hero-heading">
+          <p class="availability mono"><span aria-hidden="true"></span> Open to opportunities</p>
+          <h1 id="hero-title">Jaiguru L<span aria-hidden="true">.</span></h1>
         </div>
+        <div class="hero-details">
+          <p class="hero-role">Edge AI &amp; Embedded Software Engineer</p>
+          <p class="hero-description">I take ML models from “works on my laptop” to running in milliseconds on TI SoCs.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">View projects <span aria-hidden="true">↘</span></a>
+            <a class="button button-secondary" href="#experience">View experience</a>
+          </div>
+        </div>
+      </div>
+      <figure class="hero-portrait">
+        <img src="assets/jaiguru-outfit.webp" width="750" height="1335" alt="" fetchpriority="high" decoding="async">
+        <img class="portrait-face" src="assets/jaiguru-portrait.webp" width="850" height="1512" alt="Portrait of Jaiguru L" fetchpriority="high" decoding="async">
+      </figure>
     </section>
 
-    <section id="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-grid">
-                <div class="about-card fade-in">
-                    <h3>Biography</h3>
-                    <p>I'm a dedicated student at Sri Eshwar College of Engineering, specializing in AIML with a strong interest in transforming ideas through technology.</p>
-                </div>
-                <div class="about-card fade-in">
-                    <h3>Achievements</h3>
-                    <ul>
-                        <li>Hackkerrupt'24 Award Winner</li>
-                        <li>JITHACK'24 Award Winner</li>
-                    </ul>
-                </div>
-                <div class="about-card fade-in">
-                    <h3>Skills</h3>
-                    <ul>
-                        <li>UI/UX Design</li>
-                        <li>Machine Learning</li>
-                        <li>Large Language Models</li>
-                        <li>Deep Learning</li>
-                        <li>NodeMCU ESP8266</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+    <section class="metrics shell" aria-label="Selected project results">
+      <article class="metric">
+        <p class="metric-value mono">800 <span class="unit">ms</span><span class="metric-arrow" aria-label="to">→</span><strong><span data-count="42">42</span> <span class="unit">ms</span></strong></p>
+        <h2>YOLO inference</h2>
+        <p class="metric-note">AM62A prototype · TIDL on C7x</p>
+      </article>
+      <article class="metric">
+        <p class="metric-value mono">~14 <span class="unit">s</span><span class="metric-arrow" aria-label="to">→</span><strong><span data-count="50">50</span> <span class="unit">ms</span></strong></p>
+        <h2>Voice command parsing</h2>
+        <p class="metric-note">TI demo · LLM to BERT-tiny</p>
+      </article>
+      <article class="metric">
+        <p class="metric-value mono"><strong><span data-count="20">20</span>k+</strong> <span class="unit">pages</span></p>
+        <h2>Searchable TI documentation</h2>
+        <p class="metric-note">Local datasheet RAG</p>
+      </article>
     </section>
 
-    <section id="projects">
-        <div class="container">
-            <h2>Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="https://varthana.com/school/wp-content/uploads/2023/05/B357.jpg" alt="SENSEAI Project" style="height: 100%; width: 100%;">
-                    </div>
-                    <div class="project-content">
-                        <h3>SENSEAI</h3>
-                        <p>An AI-powered educational tool that personalizes learning with LLMs, NLP, multilingual support, and visual aids.</p>
-                        <button><a href="https://github.com/Rajesh-05/SenseAI-2">Learn More</a></button>
-                    </div>
-                </div>
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtA6KH4VkeJkGEhaoAyDBGIQa-veNGyp0fpzyDSyLYFofski7q" alt="Adcraft Project" style="height: 100%; width: 100%;">
-                    </div>
-                    <div class="project-content">
-                        <h3>Adcraft</h3>
-                        <p>A creative AI tool for brand storytelling using slogan generation and image synthesis.</p>
-                        <a href="https://github.com/jai2992/adcraft"><button>Learn More</button></a>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card fade-in">
-                <div class="project-image">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtA6KH4VkeJkGEhaoAyDBGIQa-veNGyp0fpzyDSyLYFofski7q" alt="Adcraft Project" style="height: 100%; width: 100%;">
-                </div>
-                <div class="project-content">
-                    <h3>Adcraft</h3>
-                    <p>A creative AI tool for brand storytelling using slogan generation and image synthesis.</p>
-                    <a href="https://github.com/jai2992/adcraft"><button>Learn More</button></a>
-                </div>
-            </div>
-            </div>
+    <section class="scroll-story" id="story" aria-labelledby="story-title">
+      <div class="story-pin">
+        <div class="story-toolbar shell">
+          <h2 id="story-title">From voice to motion<span>.</span></h2>
+          <nav class="story-chapters mono" aria-label="Story chapters">
+            <a href="#story-listen">Listen</a>
+            <a href="#story-understand">Understand</a>
+            <a href="#story-act">Act</a>
+          </nav>
         </div>
+        <div class="story-scenes">
+          <article class="story-scene story-listen" id="story-listen" aria-labelledby="story-listen-title">
+            <div class="story-art" aria-hidden="true">
+              <img class="story-background" src="assets/story/listen-background.webp" width="1560" height="878" alt="" loading="lazy" decoding="async">
+              <img class="story-object" src="assets/story/listen-object.webp" width="940" height="940" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="story-copy">
+              <p class="story-kicker mono">Microphone input</p>
+              <h3 id="story-listen-title">Hear the request<span>.</span></h3>
+              <p>The AM62D detects the wake word and runs QuartzNet on its C7x DSP to turn the audio into a transcript.</p>
+            </div>
+          </article>
+          <article class="story-scene story-understand" id="story-understand" aria-labelledby="story-understand-title">
+            <div class="story-art" aria-hidden="true">
+              <img class="story-background" src="assets/story/infer-background.webp" width="1560" height="878" alt="" loading="lazy" decoding="async">
+              <img class="story-object" src="assets/story/infer-object.webp" width="940" height="627" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="story-copy">
+              <p class="story-kicker mono">On-device inference</p>
+              <h3 id="story-understand-title">Find the intent<span>.</span></h3>
+              <p>BERT-tiny identifies the object and its destination. In the TI demo, this took about 50 ms after transcription.</p>
+            </div>
+          </article>
+          <article class="story-scene story-act" id="story-act" aria-labelledby="story-act-title">
+            <div class="story-art" aria-hidden="true">
+              <img class="story-background" src="assets/story/act-background.webp" width="1560" height="878" alt="" loading="lazy" decoding="async">
+              <img class="story-object" src="assets/story/act-object.webp" width="940" height="859" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="story-copy">
+              <p class="story-kicker mono">Robot control</p>
+              <h3 id="story-act-title">Pick and place<span>.</span></h3>
+              <p>RealSense and YOLO locate the object. ROS 2 plans the move, and CAN carries the commands to the PiperX arm.</p>
+            </div>
+          </article>
+        </div>
+        <div class="story-progress" aria-hidden="true"><span></span></div>
+      </div>
     </section>
 
-    <!-- <section id="blog">
-        <div class="container">
-            <h2>Blog</h2>
-            <div class="blog-grid">
-                <div class="blog-card fade-in">
-                    <div class="project-image">
-                        <img src="/api/placeholder/400/200" alt="Blog Post">
-                    </div>
-                    <div class="project-content">
-                        <h3>Latest in AI</h3>
-                        <p>Exploring the frontiers of artificial intelligence and its applications.</p>
-                    </div>
-                </div>
-            </div>
+    <section class="section shell" id="projects" aria-labelledby="projects-title">
+      <div class="section-header project-section-heading">
+        <div><p class="section-label mono">Portfolio</p><h2 id="projects-title">Selected projects<span>.</span></h2></div>
+        <p>On-device ML, embedded Linux, and robotics.</p>
+      </div>
+      <article class="featured-card">
+        <div class="featured-copy">
+          <p class="card-label mono">Featured project <span></span> Robotics</p>
+          <h3>Voice-controlled<br>pick-and-place robot</h3>
+          <p>Turn a spoken request into a robot task. I owned command understanding and orchestration for a system that runs offline on TI hardware.</p>
+          <ul class="tags" aria-label="Technologies"><li>AM62A / AM62D</li><li>ROS 2</li><li>TIDL</li><li>BERT</li></ul>
+          <a class="text-link" href="project.html?case=voice-robot">Read case study <span aria-hidden="true">↗</span></a>
         </div>
-    </section> -->
+        <div class="featured-visual">
+          <p class="diagram-title mono"><span class="legend-dot"></span> TI demo architecture</p>
+          <ol class="pipeline" aria-label="Offline voice to robot command pipeline">
+            <li><span class="pipe-dot"></span><div><strong>Listen &amp; transcribe</strong><span>Wake word · QuartzNet</span></div><code>AM62D C7x</code></li>
+            <li><span class="pipe-dot"></span><div><strong>Resolve the command</strong><span>BERT intent and word tags</span></div><code>AM62D A53</code></li>
+            <li><span class="pipe-dot"></span><div><strong>See &amp; plan</strong><span>RealSense · YOLO · ROS 2</span></div><code>AM62A</code></li>
+            <li><span class="pipe-dot"></span><div><strong>Pick &amp; place</strong><span>Arm driver · USB-CAN</span></div><code>PIPERX</code></li>
+          </ol>
+        </div>
+      </article>
 
-    <section id="contact">
-        <div class="container">
-            <h2>Contact Me</h2>
-            <div class="contact-form fade-in">
-                <form action="https://api.web3forms.com/submit" method="POST">
-    
-                    <input type="hidden" name="access_key" value="946d1229-0ce4-4868-9edf-7fb925eff172">
-    
-                    <input type="text" name="name" required placeholder="Name">
-                    <input type="email" name="email" required placeholder="email">
-                    <textarea name="message" required placeholder="message"></textarea>
-    
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-    
-                    <button type="submit">Submit Form</button>
-    
-                </form>
-            </div>
-        </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="card-top"><p class="card-label mono">Robotics</p><span class="project-symbol" aria-hidden="true">▦</span></div>
+          <h3>Chess-playing robot</h3>
+          <p>ArUco detects the board, pretrained YOLOv8 spots pieces, and Stockfish chooses moves for a ROS 2-controlled arm.</p>
+          <ul class="tags" aria-label="Technologies"><li>ArUco</li><li>YOLOv8</li><li>Stockfish</li></ul>
+          <a class="text-link" href="project.html?case=chess">Read case study <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card">
+          <div class="card-top"><p class="card-label mono">Edge inference</p><span class="project-symbol" aria-hidden="true">⊞</span></div>
+          <h3>TIDL model optimization</h3>
+          <p>Adapted static-shape models outside the TI model zoo for C7x acceleration, including replacing an incompatible convolution.</p>
+          <ul class="tags" aria-label="Technologies"><li>TIDL</li><li>ONNX</li><li>C7x</li></ul>
+          <a class="text-link" href="project.html?case=tidl">Read case study <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card">
+          <div class="card-top"><p class="card-label mono">Embedded audio</p><span class="project-symbol" aria-hidden="true">∿</span></div>
+          <h3>Audio signal-chain prototyping</h3>
+          <p>Integrated digit classification into a drag-and-drop audio graph and prototyped a TVM path from graph to target binary.</p>
+          <ul class="tags" aria-label="Technologies"><li>SysConfig</li><li>TVM Relay</li><li>UART</li></ul>
+          <a class="text-link" href="project.html?case=audio-tvm">Read case study <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card">
+          <div class="card-top"><p class="card-label mono">Embedded ML</p><span class="project-symbol" aria-hidden="true">⊡</span></div>
+          <h3>ML on C7x under FreeRTOS</h3>
+          <p>Compiled a model into a standalone C app and ran it on the DSP. The feasibility prototype informed a team runtime.</p>
+          <ul class="tags" aria-label="Technologies"><li>FreeRTOS</li><li>TVM</li><li>C</li></ul>
+          <a class="text-link" href="project.html?case=freertos">Read case study <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card">
+          <div class="card-top"><p class="card-label mono">Local RAG</p><span class="project-symbol" aria-hidden="true">≡</span></div>
+          <h3>TI datasheet chatbot</h3>
+          <p>Search TI documentation with local generation, hybrid retrieval, and links back to source pages.</p>
+          <ul class="tags" aria-label="Technologies"><li>VLM</li><li>ChromaDB</li><li>BM25</li></ul>
+          <a class="text-link" href="project.html?case=datasheet-rag">Read case study <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card">
+          <div class="card-top"><p class="card-label mono">Hardware bring-up</p><span class="project-symbol" aria-hidden="true">⋮⋮</span></div>
+          <h3>8-channel mic array bring-up</h3>
+          <p>Started with single-channel ALSA capture on AM62A, with an eight-channel TDM array as the next milestone.</p>
+          <ul class="tags" aria-label="Technologies"><li>ALSA</li><li>I²C</li><li>PDM / TDM</li></ul>
+          <a class="text-link" href="project.html?case=mic-array">Read case study <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <aside class="earlier-work">
+        <div><p class="card-label mono">Earlier work</p><h3>Full-stack web applications</h3><p>Inventory management, internal payroll and leave tools, and a company-site migration from EC2 to Amplify.</p></div>
+        <ul class="tags" aria-label="Technologies"><li>Next.js</li><li>Prisma</li><li>PostgreSQL</li><li>AWS</li></ul>
+      </aside>
     </section>
 
-    <footer>
-        <div class="container">
-            <h3>JAIGURU L</h3>
-            <p>Innovating with AI and Machine Learning</p>
-            <div class="social-links">
-                <a href="https://github.com/jai2992"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/jaiguru2992/"><i class="fab fa-linkedin"></i></a>
-                <!-- <a href="#"><i class="fab fa-twitter"></i></a> -->
-                <a href="mailto:jaiguru.l2022ai-ml@sece.ac.in"><i class="fas fa-envelope"></i></a>
-            </div>
+    <section class="section shell" id="experience" aria-labelledby="experience-title">
+      <div class="section-header"><div><p class="section-label mono">About me</p><h2 id="experience-title">Experience<span>.</span></h2></div></div>
+      <div class="experience-layout">
+        <div class="about-copy">
+          <p>I’m a software engineer at nBase2 working on edge AI for TI’s AM62x family. I started in full-stack development before moving into embedded systems. Today, I work on embedded Linux audio bring-up, model compilation for C7x, and robot orchestration in ROS 2.</p>
+          <p>I’m interested in what it takes to make models fit the latency, memory, and interface constraints of real hardware.</p>
         </div>
-    </footer>
+        <ol class="timeline">
+          <li><p class="timeline-date mono">Feb 2026 – present</p><h3>Software Developer</h3><p>nBase2 · Edge AI and embedded software</p></li>
+          <li><p class="timeline-date mono">Feb 2025 – Feb 2026</p><h3>Software Development Intern</h3><p>nBase2 · Full-stack development and edge AI</p></li>
+          <li><p class="timeline-date mono">2026</p><h3>B.E. Computer Science &amp; Engineering</h3><p>Sri Eshwar College of Engineering · AI &amp; ML · CGPA 8.6</p></li>
+        </ol>
+      </div>
+    </section>
 
-    <script>
-        // Fade-in animation on scroll
-        const observerOptions = {
-            threshold: 0.1
-        };
+    <section class="section shell" id="skills" aria-labelledby="skills-title">
+      <div class="section-header"><div><p class="section-label mono">Tools &amp; technologies</p><h2 id="skills-title">Skills<span>.</span></h2></div></div>
+      <div class="skill-grid">
+        <article><h3>Edge AI</h3><p>TIDL, TVM, ONNX, TFLite, llama.cpp</p></article>
+        <article><h3>Embedded</h3><p>Embedded Linux, device tree, ALSA, I²C, UART, CAN, FreeRTOS</p></article>
+        <article><h3>Robotics</h3><p>ROS 2, ZeroMQ, ArUco, YOLO</p></article>
+        <article><h3>ML &amp; NLP</h3><p>PyTorch, TensorFlow, BERT fine-tuning, RAG, vector databases</p></article>
+        <article><h3>Full-stack</h3><p>Next.js, React, Prisma, PostgreSQL, AWS Amplify, RDS, EC2</p></article>
+        <article><h3>Languages</h3><p>Python, C, C++, TypeScript</p></article>
+      </div>
+      <div class="achievements"><h3>Achievements</h3><p>1st place at JITHACK ’24 and Hackerrupt ’24. Certifications in supervised ML, generative AI and LLMs, and AWS Cloud Practitioner.</p></div>
+    </section>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('fade-in');
-                }
-            });
-        }, observerOptions);
+    <section class="contact-section shell" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div>
+          <p class="section-label mono">Contact</p>
+          <h2 id="contact-title">Let’s talk<span>.</span></h2>
+          <p class="contact-intro">Open to edge AI and embedded ML roles in Bengaluru and beyond.</p>
+          <p class="contact-location mono"><span class="legend-dot" aria-hidden="true"></span> Bengaluru, India</p>
+        </div>
+        <div class="contact-details">
+          <a class="contact-email" href="mailto:jaiguru2992@gmail.com">jaiguru2992@gmail.com</a>
+          <a class="contact-phone" href="tel:+919489429924">+91 94894 29924</a>
+          <ul class="contact-links" aria-label="Résumé and profiles">
+            <li><a class="button button-primary" href="assets/jaiguru-resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a></li>
+            <li><a class="button button-secondary" href="https://linkedin.com/in/jaiguru2992/">LinkedIn</a></li>
+            <li><a class="button button-secondary" href="https://github.com/jai2992">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        document.querySelectorAll('.fade-in').forEach(element => {
-            observer.observe(element);
-        });
-    </script>
+  <footer class="site-footer">
+    <div class="shell footer-inner"><p>Jaiguru L <span>·</span> Edge AI &amp; Embedded Software</p><a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+  </footer>
 </body>
 </html>
